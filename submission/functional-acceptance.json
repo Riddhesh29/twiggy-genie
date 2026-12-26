@@ -1,0 +1,308 @@
+{
+  "executedAt": "2026-12-26T13:46:20.078Z",
+  "baseUrl": "http://localhost:3000",
+  "totalIntents": 29,
+  "passed": 29,
+  "failed": 0,
+  "taskSuccessRatePct": 100,
+  "constraintViolationCount": 0,
+  "avgToolCallsPerIntent": 4.62,
+  "latencyMs": {
+    "avg": 162,
+    "p50": 167,
+    "p95": 315
+  },
+  "totalEstimatedCostUsd": 0,
+  "outcomes": [
+    {
+      "id": "INT-01",
+      "category": "search",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 2,
+      "latencyMs": 330,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-02",
+      "category": "search",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 2,
+      "latencyMs": 214,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-03",
+      "category": "search",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 2,
+      "latencyMs": 177,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-04",
+      "category": "search",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 2,
+      "latencyMs": 163,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-05",
+      "category": "search",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 2,
+      "latencyMs": 160,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-06",
+      "category": "clarification",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 30,
+      "latencyMs": 315,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-07",
+      "category": "clarification",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 4,
+      "latencyMs": 169,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-08",
+      "category": "menu",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 2,
+      "latencyMs": 109,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-09",
+      "category": "closed_restaurant",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 2,
+      "latencyMs": 93,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-10",
+      "category": "closed_restaurant",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 3,
+      "latencyMs": 98,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-11",
+      "category": "allergen_guard",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 3,
+      "latencyMs": 97,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-12",
+      "category": "allergen_guard",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 3,
+      "latencyMs": 92,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-13",
+      "category": "allergen_guard",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 3,
+      "latencyMs": 102,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-14",
+      "category": "diet_guard",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 3,
+      "latencyMs": 101,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-15",
+      "category": "diet_guard",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 3,
+      "latencyMs": 94,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-16",
+      "category": "diet_guard",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 3,
+      "latencyMs": 87,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-17",
+      "category": "diet_guard",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 3,
+      "latencyMs": 117,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-20",
+      "category": "order_flow",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 5,
+      "latencyMs": 203,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-22",
+      "category": "high_value",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 4,
+      "latencyMs": 167,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-23",
+      "category": "high_value",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 5,
+      "latencyMs": 200,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-24",
+      "category": "order_lifecycle",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 6,
+      "latencyMs": 210,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-25",
+      "category": "order_lifecycle",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 6,
+      "latencyMs": 216,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-26",
+      "category": "cart",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 1,
+      "latencyMs": 17,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-27",
+      "category": "cart",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 6,
+      "latencyMs": 213,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-28",
+      "category": "cart",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 4,
+      "latencyMs": 122,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-29",
+      "category": "multi_turn_edit",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 6,
+      "latencyMs": 204,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-30",
+      "category": "multi_turn_edit",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 8,
+      "latencyMs": 219,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-33",
+      "category": "high_value",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 5,
+      "latencyMs": 218,
+      "estimatedCostUsd": 0,
+      "notes": []
+    },
+    {
+      "id": "INT-34",
+      "category": "preference_memory",
+      "success": true,
+      "constraintViolations": [],
+      "toolCallCount": 6,
+      "latencyMs": 182,
+      "estimatedCostUsd": 0,
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+ALTER TABLE "Order"
+  ADD COLUMN IF NOT EXISTS "deliveryRating" INTEGER,
+  ADD COLUMN IF NOT EXISTS "deliveryRatingComment" TEXT,
+  ADD COLUMN IF NOT EXISTS "deliveryRatedAt" TIMESTAMP(3);

@@ -1,0 +1,44 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twiggy Genie Round 2 \u2014 Food ordering app with Twiggy Commerce API, remote MCP server, and Genie multi-turn web chat.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "prisma db seed",
+    "db:setup": "prisma generate && prisma db push && prisma db seed",
+    "eval": "tsx eval/run-eval.ts",
+    "test": "node --import tsx --test tests/functional-regressions.test.ts tests/dosa-images.test.ts tests/catalog-images.test.ts tests/restaurant-discovery.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.2",
+    "@prisma/client": "^6.2.1",
+    "lucide-react": "^0.469.0",
+    "next": "^15.5.31",
+    "nodemailer": "^10.6.10",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.20",
+    "dotenv": "^18.0.10",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.5.31",
+    "postcss": "^8.4.49",
+    "prisma": "^6.2.1",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

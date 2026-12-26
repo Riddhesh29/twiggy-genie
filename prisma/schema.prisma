@@ -1,0 +1,281 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma-experience"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String              @id @default(cuid())
+  externalId        String              @unique
+  email             String?             @unique
+  passwordHash      String?             // Nullable so pre-existing eval/demo users remain intact without invented credentials
+  authType          String              @default("eval") // eval | customer
+  emailVerifiedAt   DateTime?           // Required non-null for customer sign-in and authenticated APIs
+  name              String              @default("Twiggy Guest")
+  dietaryPreference String              @default("ANY") // ANY | VEG | VEGAN | JAIN | EGGETARIAN
+  defaultBudgetPaise Int                 @default(50000)
+  allergensJson     String              @default("[]")
+  defaultAddress    String              @default("Indiranagar 100 Feet Rd, Bengaluru")
+  lat               Float               @default(12.9716)
+  lng               Float               @default(77.5946)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  tokens            AuthToken[]
+  verificationTokens EmailVerificationToken[]
+  cart              Cart?
+  confirmations     OrderConfirmation[]
+  savedAddresses    SavedAddress[]
+  orders            Order[]
+  chatSessions      ChatSession[]
+}
+
+model AuthToken {
+  id         String    @id @default(cuid())
+  tokenHash  String    @unique
+  userId     String
+  label      String    @default("eval")
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model EmailVerificationToken {
+  id         String    @id @default(cuid())
+  userId     String
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@index([createdAt])
+}
+
+model Restaurant {
+  id                  String     @id @default(cuid())
+  slug                String     @unique
+  name                String
+  description         String     // Strictly untrusted catalog text
+  cuisinesJson        String     // JSON string[]
+  isVegOnly           Boolean    @default(false)
+  rating              Float      @default(4.0)
+  ratingCount         Int        @default(0)
+  priceLevel          Int        @default(2) // 1..4
+  avgPriceForTwoPaise Int        @default(60000)
+  prepTimeMinutes     Int        @default(20)
+  isOpen              Boolean    @default(true)
+  opensAt             String     @default("09:00")
+  closesAt            String     @default("23:00")
+  lat                 Float
+  lng                 Float
+  neighborhood        String     @default("")
+  city                String     @default("Bengaluru")
+  imageUrl            String?
+  deliveryFeeBasePaise Int       @default(2500)
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+  menuItems           MenuItem[]
+  carts               Cart[]
+  orders              Order[]
+
+  @@index([isOpen])
+  @@index([isVegOnly])
+  @@index([rating])
+}
+
+model MenuItem {
+  id              String      @id @default(cuid())
+  restaurantId    String
+  externalSku     String?
+  name            String
+  description     String      // Strictly untrusted catalog text
+  category        String      @default("Mains")
+  pricePaise      Int
+  isVeg           Boolean     @default(false)
+  isVegan         Boolean     @default(false)
+  isJainFriendly  Boolean     @default(false)
+  isEggetarian    Boolean     @default(false)
+  allergensJson   String      @default("[]") // JSON string[] of normalized allergens
+  spiceLevel      String      @default("medium") // mild | medium | hot
+  prepTimeMinutes Int         @default(15)
+  isAvailable     Boolean     @default(true)
+  isPopular       Boolean     @default(false)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  restaurant      Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  cartItems       CartItem[]
+  orderItems      OrderItem[]
+
+  @@index([restaurantId])
+  @@index([isVeg])
+  @@index([pricePaise])
+}
+
+model Cart {
+  id           String      @id @default(cuid())
+  userId       String      @unique
+  restaurantId String?
+  updatedAt    DateTime    @updatedAt
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant   Restaurant? @relation(fields: [restaurantId], references: [id], onDelete: SetNull)
+  items        CartItem[]
+}
+
+model CartItem {
+  id         String   @id @default(cuid())
+  cartId     String
+  menuItemId String
+  quantity   Int      @default(1)
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  cart       Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, menuItemId])
+  @@index([cartId])
+}
+
+model OrderConfirmation {
+  id                         String    @id @default(cuid())
+  confirmationId             String    @unique
+  userId                     String
+  restaurantId               String
+  cartHash                   String
+  subtotalPaise              Int
+  deliveryFeePaise           Int
+  taxPaise                   Int
+  totalPaise                 Int
+  requiresHighValueReconfirm Boolean   @default(false)
+  deliveryAddress            String
+  scheduledFor               DateTime?
+  paymentMethod              String @default("CASH")
+  discountPaise              Int @default(0)
+  promoCode                  String?
+  snapshotJson               String
+  expiresAt                  DateTime
+  consumedAt                 DateTime?
+  createdAt                  DateTime  @default(now())
+  user                       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Order {
+  id                 String       @id @default(cuid())
+  orderNumber        String       @unique
+  userId             String
+  restaurantId       String
+  confirmationId     String       @unique
+  status             String       @default("PLACED") // PLACED | ACCEPTED | PREPARING | OUT_FOR_DELIVERY | DELIVERED | CANCELLED
+  deliveryAddress    String
+  subtotalPaise      Int
+  deliveryFeePaise   Int
+  taxPaise           Int
+  totalPaise         Int
+  prepTimeMinutes    Int
+  travelTimeMinutes  Int
+  etaMinutes         Int
+  distanceKm         Float
+  highValueConfirmed Boolean      @default(false)
+  autoSimEnabled     Boolean      @default(true)
+  placedAt           DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+  cancelledAt        DateTime?
+  cancelReason       String?
+  deliveredAt        DateTime?
+  deliveryRating     Int?
+  deliveryRatingComment String?
+  deliveryRatedAt    DateTime?
+  restaurantRating   Int?
+  restaurantReview   String?
+  reviewedAt          DateTime?
+  scheduledFor        DateTime?
+  paymentMethod       String @default("CASH")
+  discountPaise       Int @default(0)
+  promoCode           String?
+  user               User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant         Restaurant   @relation(fields: [restaurantId], references: [id], onDelete: Restrict)
+  items              OrderItem[]
+  events             OrderEvent[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([placedAt])
+}
+
+model OrderItem {
+  id                    String   @id @default(cuid())
+  orderId               String
+  menuItemId            String
+  nameSnapshot          String
+  unitPricePaise        Int
+  quantity              Int
+  isVegSnapshot         Boolean
+  notes                 String?
+  allergensSnapshotJson String   @default("[]")
+  lineTotalPaise        Int
+  order                 Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem              MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+}
+
+model OrderEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  status    String
+  message   String
+  actor     String   @default("system")
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}
+
+model ChatSession {
+  id        String        @id @default(cuid())
+  userId    String
+  title     String        @default("New Genie Order")
+  stateJson String        @default("{}")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  ChatMessage[]
+
+  @@index([userId])
+}
+
+model ChatMessage {
+  id        String      @id @default(cuid())
+  sessionId String
+  role      String      // user | assistant | system
+  content   String
+  traceJson String      @default("[]")
+  createdAt DateTime    @default(now())
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+}
+
+model SavedAddress {
+  id String @id @default(cuid())
+  userId String
+  label String
+  address String
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
