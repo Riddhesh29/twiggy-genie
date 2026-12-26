@@ -1,5 +1,11 @@
 # Twiggy Genie submission
 
+## Public demo
+
+- **Live app:** https://twiggy-genie-jet-nine.vercel.app/
+- **Judge access:** The app is public. Create an account to try the customer UI; email verification is disabled for this demo because no SMTP provider is configured.
+- **Repository:** https://github.com/Riddhesh29/twiggy-genie
+
 ## Deliverables
 
 - [Illustrated walkthrough](./twiggy-genie-walkthrough.mp4) — 30 seconds, 1280 × 720. This is a narrated-by-text illustration of the product flow, not a screen recording.
@@ -45,4 +51,4 @@ The offline regression tests, TypeScript check and production build also passed.
 | 20–25 s | Order preview |
 | 25–30 s | Tracking |
 
-The submission is prepared for local demonstration. No public deployment has been created.
+The public production deployment is built from the latest `main` commit. The free Prisma Postgres database is initialized and seeded during deployment.

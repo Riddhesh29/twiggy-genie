@@ -71,7 +71,7 @@ curl -X POST "$BASE_URL/api/eval/token" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
-The response includes `token`; send it as `Authorization: Bearer <token>` to `/mcp` and authenticated REST routes. Each request without an `externalUserId` creates a fresh isolated user. If `EVAL_BOOTSTRAP_KEY` is configured, also send it in the `x-eval-key` header. The browser's local demo session is minted automatically when the UI opens.
+The response includes `token`; send it as `Authorization: Bearer <token>` to `/mcp` and authenticated REST routes. Each request without an `externalUserId` creates a fresh isolated user. If `EVAL_BOOTSTRAP_KEY` is configured, also send it in the `x-eval-key` header. Customer UI users can create an account at `/signup`; email verification is disabled on the public demo because no SMTP provider is configured.
 
 ### Optional: Production Build
 
@@ -221,7 +221,7 @@ The [selected functional acceptance run](./submission/functional-acceptance.md) 
 | M5 Guardrails | Implemented locally: structured allergen and diet checks at menu/cart/preview/place boundaries, closed-restaurant blocks, high-value reconfirmation, and untrusted catalog text fencing. |
 | M6 Evals | Implemented locally: 34 end-to-end intents in the suite; generated reports include task success, violations, tool calls, latency, and estimated cost. |
 
-These are local code and evaluation results. A public deployment and public repository are still required for live judging.
+These are local code and evaluation results. The current public deployment is https://twiggy-genie-jet-nine.vercel.app/ and the public source repository is https://github.com/Riddhesh29/twiggy-genie.
 
 ### Good-to-have feature coverage
 
